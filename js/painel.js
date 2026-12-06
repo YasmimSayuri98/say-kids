@@ -424,20 +424,28 @@ const CATALOGO_CAMPOS = [
   { etiqueta: "Data de hoje", valor: () => new Date().toLocaleDateString("pt-BR") },
   { etiqueta: "Nome da escola", valor: () => "Say Kids" },
 ];
+/* Campos << nome >>. O editor de documento guarda o texto em HTML, onde "<<"
+   vira "&lt;&lt;" — por isso reconhecemos as duas formas e limpamos o nome
+   (tags de formatação, &nbsp; etc.) antes de procurar no catálogo. */
+const RE_CAMPO = /(?:<<|&lt;&lt;)([\s\S]{1,80}?)(?:>>|&gt;&gt;)/g;
+function nomeCampoLimpo(raw) {
+  return String(raw).replace(/<[^>]*>/g, "").replace(/&nbsp;|\u00a0/g, " ")
+    .replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+}
 function preencherTexto(texto, aluno, manuais) {
   manuais = manuais || {};
-  return (texto || "").replace(/<<\s*([^>]+?)\s*>>/g, (m, nome) => {
-    const chave = nome.trim();
+  return (texto || "").replace(RE_CAMPO, (m, nome) => {
+    const chave = nomeCampoLimpo(nome);
     const c = CATALOGO_CAMPOS.find((x) => x.etiqueta.toLowerCase() === chave.toLowerCase());
-    if (c) return c.valor(aluno) || "";
+    if (c) return esc(c.valor(aluno) || "");
     const k = chave.toLowerCase();
-    if (Object.prototype.hasOwnProperty.call(manuais, k)) return manuais[k] || "";
+    if (Object.prototype.hasOwnProperty.call(manuais, k)) return esc(manuais[k] || "");
     return m; // campo não reconhecido e não preenchido: mantém a etiqueta
   });
 }
 /* Campos que NÃO estão no catálogo (serão preenchidos à mão na emissão) */
 function camposDesconhecidos(texto) {
-  const tags = [...(texto || "").matchAll(/<<\s*([^>]+?)\s*>>/g)].map((x) => x[1].trim());
+  const tags = [...(texto || "").matchAll(RE_CAMPO)].map((x) => nomeCampoLimpo(x[1])).filter(Boolean);
   const catalogo = CATALOGO_CAMPOS.map((c) => c.etiqueta.toLowerCase());
   const vistos = new Set();
   const out = [];

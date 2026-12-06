@@ -12,3 +12,6 @@ Thumbs.db
 # Arquivos temporários
 _preview*.html
 _static.js
+
+# Material do video de apresentacao (nao versionar)
+video-promo/
