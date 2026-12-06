@@ -45,7 +45,7 @@
   // Gravação local "pura" (sem reenviar ao banco), usando o método ORIGINAL do navegador
   var _protoSet = Storage.prototype.setItem;
   var _set = function (k, v) { return _protoSet.call(window.localStorage, k, v); };
-  // Limpa um item "setItem" que versões antigas criavam por engano no Safari
+  // Remove um item "setItem" indevido que o Safari podia criar no armazenamento
   try { if (window.localStorage.getItem("setItem") !== null) window.localStorage.removeItem("setItem"); } catch (e) {}
 
   // Envia um store para o Supabase (upsert) usando fetch.

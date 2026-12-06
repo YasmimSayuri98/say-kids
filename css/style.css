@@ -1,4 +1,4 @@
-/* ===== Say Kids — Tela de Login (imagem de fundo) ===== */
+/* ===== Say Kids — Tela de Login ===== */
 :root {
   --azul: #2f7de1;
   --azul-escuro: #1e3a5f;
@@ -22,7 +22,7 @@ body {
   overflow-x: hidden;
 }
 
-/* ===== Página com imagem de fundo ===== */
+/* ===== Página (fundo em degradê) ===== */
 .login-page {
   position: relative;
   min-height: 100vh;
@@ -37,7 +37,7 @@ body {
   background-color: #eaf4ff;
 }
 
-/* Onda azul decorativa no rodapé (mantém a essência da tela antiga) */
+/* Onda azul decorativa no rodapé */
 .login-page::after {
   content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: 150px; z-index: 0;
   pointer-events: none;

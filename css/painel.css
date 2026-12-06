@@ -1,4 +1,4 @@
-/* ===== Say Kids — Painel do Administrador (design fiel à imagem) ===== */
+/* ===== Say Kids — Painel (todos os perfis) ===== */
 :root {
   --azul: #2563eb;
   --azul-vivo: #2b6fe0;
@@ -705,7 +705,7 @@ tr:hover td { background: #fafcff; }
 .doc-editor img { max-width: 100%; height: auto; cursor: pointer; }
 .doc-editor img:hover { outline: 2px solid rgba(37,99,235,.4); outline-offset: 2px; }
 
-/* ===== Pop-ups: melhorias de design (#1) ===== */
+/* ===== Pop-ups: detalhes de design ===== */
 .qr-popup { animation: popIn .2s cubic-bezier(.2,.8,.3,1.2); box-shadow: 0 24px 60px rgba(15,27,48,.32); }
 @keyframes popIn { from { transform: translateY(16px) scale(.94); opacity: 0; } to { transform: none; opacity: 1; } }
 .qr-popup-ico svg { width: 38px; height: 38px; }
@@ -714,7 +714,7 @@ tr:hover td { background: #fafcff; }
 .repor-modal .btn-salvar { width: auto; }
 .qr-popup-overlay { backdrop-filter: blur(2px); }
 
-/* ===== App do Responsável (#8) ===== */
+/* ===== App do Responsável ===== */
 .resp-topo { display: flex; align-items: center; gap: 16px; background: linear-gradient(120deg, #2563eb, #7c5cdb); color: #fff; border-radius: 18px; padding: 20px 22px; margin-bottom: 20px; box-shadow: 0 12px 28px rgba(37,99,235,.25); }
 .resp-avatar { width: 62px; height: 62px; border-radius: 50%; background: rgba(255,255,255,.22); display: grid; place-items: center; font-weight: 800; font-size: 22px; overflow: hidden; flex: 0 0 auto; color: #fff; }
 .resp-avatar img { width: 100%; height: 100%; object-fit: cover; }

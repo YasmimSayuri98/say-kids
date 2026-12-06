@@ -1,6 +1,6 @@
-/* ===== Say Kids — Painel do Administrador =====
-   Navegação por seções (SPA simples) + proteção de sessão.
-   Cadastro de Secretaria persistido no navegador (localStorage).   */
+/* ===== Say Kids — Painel (todos os perfis) =====
+   Navegação entre páginas (SPA), menu por perfil e proteção de sessão.
+   Os dados ficam no localStorage e são sincronizados com o Supabase (db-bridge.js). */
 
 // --- Proteção: exige login (sessão por aba, identificada na URL) ---
 const SID = location.hash.replace(/^#/, "");
@@ -1338,8 +1338,7 @@ function formDocumento() {
   const editando = editDocIdx != null;
   const d = editando ? getDocumentos()[editDocIdx] : {};
   docCampos = (d.campos || []).slice();
-  // A assinatura agora é uma imagem inserida dentro do próprio texto (posicionável
-  // livremente), não mais um bloco fixo no rodapé.
+  // A assinatura é uma imagem inserida dentro do próprio texto (posicionável livremente).
   return `
     <div class="page-head">
       <div class="ph-left">
@@ -1942,8 +1941,8 @@ function professorAlunos() {
     <div class="panel">${corpo}</div>`;
 }
 
-/* ----- Responsável: AGENDA do(s) filho(s) (somente leitura) ----- */
-/* ===================== APP DO RESPONSÁVEL (#8) ===================== */
+/* ===================== APP DO RESPONSÁVEL ===================== */
+/* Agenda do(s) filho(s) (somente leitura) */
 function filhosDoResponsavel() {
   const nome = (sessao && sessao.nome) || "";
   return getAlunos().filter((a) => (a.responsaveis || []).includes(nome));
@@ -3274,7 +3273,7 @@ page.addEventListener("click", (e) => {
   const reporBtn = e.target.closest("[data-repor]");
   if (reporBtn) { mostrarReporModal(Number(reporBtn.dataset.repor)); return; }
 
-  // Porteiro: leitura manual do QR (simula um registro)
+  // Porteiro: registro manual (alternativa à câmera)
   const qrManual = e.target.closest("[data-qr-manual]");
   if (qrManual) {
     const sel = document.getElementById("qr-manual-sel");

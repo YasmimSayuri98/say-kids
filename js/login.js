@@ -1,8 +1,8 @@
-/* ===== Say Kids — Lógica de Login (front-end / mock) =====
-   Autenticação simulada no navegador. Quando houver back-end,
-   basta trocar a função autenticar() por uma chamada à API.        */
+/* ===== Say Kids — Lógica de Login =====
+   Valida e-mail e senha nos cadastros, identifica o perfil do usuário
+   e abre o painel correspondente.                                    */
 
-// Base de usuários de teste (temporária — substituir por API/servidor).
+// Administrador do sistema (usuário fixo).
 const USUARIOS = [
   { email: "admin@saykids.com", senha: "admin123", nome: "Administrador", perfil: "admin" }
 ];
